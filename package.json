@@ -1,0 +1,56 @@
+{
+  "name": "akylly-musteri",
+  "version": "23.0.0",
+  "private": true,
+  "description": "Akylly Müşderi V23 — offline demo",
+  "main": "electron-main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "com.akyllymusteri.demo",
+    "productName": "Akylly Musteri",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "*.js",
+      "*.css",
+      "*.cjs",
+      "assets/**/*",
+      "build/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Akylly-Musteri-V23-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Akylly-Musteri-V23-Portable.${ext}"
+    },
+    "publish": null
+  }
+}
